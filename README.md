@@ -85,5 +85,5 @@ node sync.js --file <path>        # 指定 chatLanguageModels.json 路徑
 ## 自己打包
 
 ```bash
-npx @vscode/vsce package --allow-missing-repository --skip-license
+npx @vscode/vsce package --skip-license
 ```
