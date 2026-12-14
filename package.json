@@ -1,0 +1,50 @@
+{
+  "name": "model-sync",
+  "displayName": "Model Sync (custom endpoints)",
+  "description": "Sync OpenAI-compatible /v1/models lists (9router, magpie) into chatLanguageModels.json",
+  "version": "0.1.0",
+  "publisher": "lucas",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": { "vscode": "^1.100.0" },
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [
+      { "command": "modelSync.sync", "title": "Model Sync: Sync Models Now" },
+      { "command": "modelSync.openFile", "title": "Model Sync: Open chatLanguageModels.json" }
+    ],
+    "configuration": {
+      "title": "Model Sync",
+      "properties": {
+        "modelSync.providers": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["9router", "magpie"],
+          "description": "Provider group names (the \"name\" field in chatLanguageModels.json) to sync. Each group's url and requestHeaders are taken from its first model."
+        },
+        "modelSync.intervalMinutes": {
+          "type": "number",
+          "default": 60,
+          "description": "Sync again every N minutes. 0 syncs only at startup and on command."
+        },
+        "modelSync.filePath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to chatLanguageModels.json. Empty: the User folder of this VS Code."
+        },
+        "modelSync.exclude": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "description": "Regular expressions; model ids that match are left out."
+        },
+        "modelSync.defaults": {
+          "type": "object",
+          "default": { "toolCalling": true, "vision": false, "contextWindow": 128000, "maxOutputTokens": 16384 },
+          "description": "Values for new models when the endpoint's /models gives no metadata."
+        }
+      }
+    }
+  }
+}
